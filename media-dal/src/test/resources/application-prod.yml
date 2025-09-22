@@ -1,0 +1,93 @@
+spring:
+#  profiles: prod
+  config:
+    activate:
+      on-profile: prod
+  application:
+    name: media-dal-test
+  jackson:
+    time-zone: Asia/Shanghai
+#  shardingsphere:
+#    datasource:
+#      names: ds,ds0,ds1
+#      ds:
+#        type: com.zaxxer.hikari.HikariDataSource
+#        jdbc-url: jdbc:mysql://10.18.10.12:3306/media?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&rewriteBatchedStatements=true&allowMultiQueries=true&useServerPrepStmts=true&cachePrepStmts=true&nullNamePatternMatchesAll=true&serverTimezone=GMT%2B8
+#        username: php
+#        password: ouer123456
+#        driver-class-name: com.mysql.cj.jdbc.Driver
+#      ds0:
+#        type: com.zaxxer.hikari.HikariDataSource
+#        jdbc-url: jdbc:mysql://10.18.11.5:3306/innovation_ds?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&rewriteBatchedStatements=true&allowMultiQueries=true&useServerPrepStmts=true&cachePrepStmts=true&nullNamePatternMatchesAll=true&serverTimezone=GMT%2B8
+#        username: php
+#        password: ouer123456
+#        driver-class-name: com.mysql.cj.jdbc.Driver
+#      ds1:
+#        type: com.zaxxer.hikari.HikariDataSource
+#        jdbc-url: jdbc:mysql://10.18.11.6:3306/innovation_ds?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&rewriteBatchedStatements=true&allowMultiQueries=true&useServerPrepStmts=true&cachePrepStmts=true&nullNamePatternMatchesAll=true&serverTimezone=GMT%2B8
+#        username: php
+#        password: ouer123456
+#        driver-class-name: com.mysql.cj.jdbc.Driver
+#    sharding:
+#      default-database-strategy:
+#        inline:
+#          sharding-column: phone
+#          algorithm-expression: ds$->{phone % 2}
+#      tables:
+#        ds_taobao_proxy_log:
+#          actual-data-nodes: ds.ds_taobao_proxy_log
+#        ds_taobao_uid_iliad_broadcaster:
+#          actual-data-nodes: ds0.ds_taobao_uid_iliad_broadcaster
+#        ds_taobao_uid_iliad_comment:
+#          actual-data-nodes: ds0.ds_taobao_uid_iliad_comment
+#        ds_taobao_uid_iliad_live_detail:
+#          actual-data-nodes: ds0.ds_taobao_uid_iliad_live_detail
+#        ds_taobao_uid_iliad_publisher:
+#          actual-data-nodes: ds0.ds_taobao_uid_iliad_publisher
+#        ds_taobao_uid_iliad_action:
+#          actual-data-nodes: ds0.ds_taobao_uid_iliad_action
+#        ds_taobao_uid_iliad_action2:
+#          actual-data-nodes: ds0.ds_taobao_uid_iliad_action2
+#        ds_phone_taobao_info:
+#          actual-data-nodes: ds0.ds_phone_taobao_info
+#        ds_phone_pdd_scid:
+#          actual-data-nodes: ds$->{0..1}.ds_phone_pdd_scid_$->{0..255}
+#          table-strategy:
+#            inline:
+#              sharding-column: phone
+#              algorithm-expression: ds_phone_pdd_scid_$->{phone % 256}
+#        ds_phone_taobao_uid:
+#          actual-data-nodes: ds$->{0..1}.ds_phone_taobao_uid_$->{0..255}
+#          table-strategy:
+#            inline:
+#              sharding-column: phone
+#              algorithm-expression: ds_phone_taobao_uid_$->{phone % 256}
+#        ds_taobao_uid_home_info:
+#          actual-data-nodes: ds$->{0..1}.ds_taobao_uid_home_info_$->{0..255}
+#          table-strategy:
+#            inline:
+#              sharding-column: uid
+#              algorithm-expression: ds_taobao_uid_home_info_$->{uid % 256}
+#        ds_taobao_uid_home_infov2:
+#          actual-data-nodes: ds$->{0..1}.ds_taobao_uid_home_infov2_$->{0..255}
+#          table-strategy:
+#            inline:
+#              sharding-column: uid
+#              algorithm-expression: ds_taobao_uid_home_infov2_$->{uid % 256}
+#        ds_taobao_uid_amp_user_info:
+#          actual-data-nodes: ds$->{0..1}.ds_taobao_uid_amp_user_info_$->{0..255}
+#          table-strategy:
+#            inline:
+#              sharding-column: uid
+#              algorithm-expression: ds_taobao_uid_amp_user_info_$->{uid % 256}
+#    props:
+#      sql.show: false
+  datasource:
+    url: jdbc:mysql://localhost:3306/world?serverTimezone=UTC&useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: root
+    password: 12345^
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+mybatis:
+  mapperLocations: classpath:mapper/*.xml
+#  map-underscore-to-camel-case: true

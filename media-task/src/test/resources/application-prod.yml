@@ -1,0 +1,40 @@
+spring:
+  #  profiles: prod
+  config:
+    activate:
+      on-profile: prod
+  application:
+    name: media-task-test
+  cache:
+    type: redis
+  jackson:
+    time-zone: Asia/Shanghai
+  datasource:
+    url: jdbc:mysql://localhost:3306/world?serverTimezone=UTC&useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: root
+    password: 12345^
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  redis:
+    host: localhost
+    port: 6379
+    database: 0
+#    nameSpace: ouer-media
+server:
+  port: 8080
+  session-timeout: 30
+  tomcat:
+    max-threads: 100
+    uri-encoding: UTF-8
+    access log:
+      buffered: true
+      directory: /Code/Logs/tomcat/media-task/
+      enabled: true
+      file-date-format: .yyyy-MM-dd
+      pattern: "%h %l %T %t %r %s %b %D"
+      prefix: access_log
+      rename-on-rotate: false
+      request-attributes-enabled: false
+      rotate: true
+      suffix: .log
+mybatis:
+  mapperLocations: classpath:mapper/*.xml
